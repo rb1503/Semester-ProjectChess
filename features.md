@@ -1,44 +1,29 @@
-# Geplante Features
+# Features
 
-1. **Schachbrett darstellen:** Das Spielfeld besteht aus 8 × 8 Feldern. Die
-   Dateien werden mit `a` bis `h`, die Reihen mit `1` bis `8` bezeichnet. Die
-   Anzeige enthält Koordinaten und stellt leere Felder sowie Figuren eindeutig
-   dar.
-2. **Startposition aufbauen:** Zu Beginn werden für beide Farben je acht
-   Bauern und die sechs übrigen Figuren in der offiziellen Grundstellung
-   aufgestellt.
-3. **Aktuellen Spieler anzeigen:** Das Programm zeigt deutlich an, ob Weiß
-   oder Schwarz am Zug ist. Nach einem gültigen Zug wechselt der Spieler.
-4. **Züge über Koordinaten eingeben:** Ein Zug besteht aus Start- und Zielfeld,
-   beispielsweise `e2 e4`. Die Eingabe wird in Brettkoordinaten umgewandelt.
-5. **Eingaben kontrollieren:** Das Programm weist Eingaben zurück, wenn sie
-   unvollständig sind, Felder außerhalb des Bretts nennen, ein leeres
-   Startfeld auswählen oder eine gegnerische Figur bewegen wollen. Nach einem
-   Fehler bleibt derselbe Spieler am Zug.
-6. **Bewegung der Figuren prüfen:** Bauern bewegen sich grundsätzlich vorwärts
-   und schlagen diagonal; Türme ziehen gerade, Läufer diagonal, Damen gerade
-   oder diagonal, Springer in einer L-Form und Könige jeweils ein Feld. Für
-   Figuren, die nicht springen dürfen, wird geprüft, ob der Weg frei ist.
-7. **Züge ausführen und schlagen:** Nur ein gültiger Zug verändert das Brett.
-   Zieht eine Figur auf ein Feld mit einer gegnerischen Figur, wird diese
-   geschlagen und entfernt. Eigene Figuren können nicht geschlagen werden.
-8. **König schützen:** Ein Zug darf den eigenen König nicht im Schach stehen
-   lassen. Das Programm soll erkennen, wenn ein König angegriffen wird, und
-   einen Zug verhindern, der den eigenen König ungeschützt zurücklässt.
-9. **Schach und Schachmatt melden:** Wird ein König angegriffen, wird „Schach“
-   angezeigt. Gibt es für den betroffenen Spieler keinen erlaubten Zug, der
-   den Angriff beendet, endet die Partie mit Schachmatt und der andere Spieler
-   gewinnt.
-10. **Partie beenden:** Die Spieler können die Partie über eine klar
-    dokumentierte Eingabe aufgeben oder beenden. Das Programm meldet, dass die
-    Partie abgebrochen wurde.
-11. **Sonderzüge ergänzen:** Als Erweiterung können Rochade, En-passant und
-    Bauernumwandlung umgesetzt werden. Bei der Umwandlung wird ein Bauer, der
-    die letzte Reihe erreicht, in eine Dame, einen Turm, Läufer oder Springer
-    umgewandelt.
-12. **Remis berücksichtigen:** Eine spätere Erweiterung kann Remis durch
-    Patt oder eine einvernehmliche Entscheidung der Spieler erkennen.
-
-Diese Punkte beschreiben Anforderungen und Erweiterungsmöglichkeiten, nicht
-bereits vorhandenen Programmcode. Für die erste Version können die Features
-schrittweise umgesetzt werden; Sonderzüge und Remis sind Erweiterungen.
+1. **Implemented — Display the board:** The board has 8 × 8 squares with
+   coordinates `a` to `h` and `1` to `8`.
+2. **Implemented — Set up the starting position:** Both players' pieces are
+   placed in the standard starting position.
+3. **Implemented — Show the current player:** The game shows whose turn it is
+   and switches turns only after a valid move.
+4. **Implemented — Enter moves by coordinates:** Players enter a starting and
+   destination square, for example `e2 e4`.
+5. **Implemented — Validate input:** Invalid coordinates, empty starting
+   squares, and opposing pieces are rejected without changing the board.
+6. **Implemented — Validate piece movement:** Pawns, rooks, bishops, queens,
+   knights, and kings follow their standard movement rules. Blocked paths are
+   checked for pieces that cannot jump.
+7. **Implemented — Make moves and capture:** A valid move updates the board and
+   removes a captured opposing piece.
+8. **Implemented — Protect the king:** A move that leaves the moving player's
+   king in check is rejected.
+9. **Implemented — Announce check and checkmate:** The game announces check
+   and ends with the opponent as winner when no legal response to check exists.
+10. **Implemented — End the game:** `quit` stops the game, `resign` awards the
+    win to the opponent, and `draw` offers an agreed draw.
+11. **Implemented — Special moves:** The game supports castling when the king
+    and rook have not moved and the king does not cross an attacked square,
+    en passant on the immediately following move, and promotion to a queen,
+    rook, bishop, or knight.
+12. **Implemented — Draws:** The game recognizes stalemate and allows the
+    opponent to accept or decline a draw offer.
