@@ -100,20 +100,36 @@ public class Board {
 
     public void print() {
         System.out.println();
+        System.out.println("    +---+---+---+---+---+---+---+---+");
         for (int row = 0; row < SIZE; row++) {
-            System.out.print((SIZE - row) + " ");
+            System.out.print(" " + (SIZE - row) + "  |");
             for (int column = 0; column < SIZE; column++) {
                 char piece = fields[row][column];
-                if (piece == ' ') {
-                    System.out.print(". ");
-                } else {
-                    System.out.print(piece + " ");
-                }
+                System.out.print(" " + pieceSymbol(piece) + " |");
             }
             System.out.println();
+            System.out.println("    +---+---+---+---+---+---+---+---+");
         }
-        System.out.println("  a b c d e f g h");
+        System.out.println("      a   b   c   d   e   f   g   h");
+        System.out.println("Legende: Weiss = \u2654 \u2655 \u2656 \u2657 \u2658 \u2659"
+                + " | Schwarz = \u265A \u265B \u265C \u265D \u265E \u265F | . = leer");
         System.out.println();
+    }
+
+    private String pieceSymbol(char piece) {
+        if (piece == 'K') return "\u2654";
+        if (piece == 'Q') return "\u2655";
+        if (piece == 'R') return "\u2656";
+        if (piece == 'B') return "\u2657";
+        if (piece == 'N') return "\u2658";
+        if (piece == 'P') return "\u2659";
+        if (piece == 'k') return "\u265A";
+        if (piece == 'q') return "\u265B";
+        if (piece == 'r') return "\u265C";
+        if (piece == 'b') return "\u265D";
+        if (piece == 'n') return "\u265E";
+        if (piece == 'p') return "\u265F";
+        return ".";
     }
 
     private void setStartingPosition() {

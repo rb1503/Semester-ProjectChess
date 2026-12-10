@@ -27,3 +27,6 @@
     rook, bishop, or knight.
 12. **Implemented — Draws:** The game recognizes stalemate and allows the
     opponent to accept or decline a draw offer.
+13. **Implemented — Computer opponent:** At the start of a game, players can
+    choose to play against the computer as White. The computer selects legal
+    moves and favors captures and checks.

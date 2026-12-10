@@ -2,49 +2,49 @@ public class MoveValidator {
     public static String validate(Board board, Move move, boolean whiteToMove) {
         if (!isInsideBoard(move.getFromRow(), move.getFromColumn())
                 || !isInsideBoard(move.getToRow(), move.getToColumn())) {
-            return "A square is outside the board.";
+            return "Ein Feld liegt ausserhalb des Bretts.";
         }
 
         if (move.getFromRow() == move.getToRow()
                 && move.getFromColumn() == move.getToColumn()) {
-            return "The start and destination squares must be different.";
+            return "Start- und Zielfeld muessen verschieden sein.";
         }
 
         char piece = board.getPiece(move.getFromRow(), move.getFromColumn());
         if (piece == ' ') {
-            return "The starting square is empty.";
+            return "Das Startfeld ist leer.";
         }
 
         if (Character.isUpperCase(piece) != whiteToMove) {
-            return "You can only move your own piece.";
+            return "Du kannst nur eine eigene Figur ziehen.";
         }
 
         boolean isPromotionMove = Character.toLowerCase(piece) == 'p'
                 && move.getToRow() == (whiteToMove ? 0 : 7);
         char promotionPiece = move.getPromotionPiece();
         if (isPromotionMove && !isPromotionPiece(promotionPiece)) {
-            return "Choose a promotion piece: q (queen), r (rook), b (bishop), or n (knight).";
+            return "Waehle eine Umwandlungsfigur: q (Dame), r (Turm), b (Laeufer) oder n (Springer).";
         }
         if (!isPromotionMove && promotionPiece != ' ') {
-            return "Only a pawn reaching the last rank can be promoted.";
+            return "Nur ein Bauer auf der letzten Reihe kann umgewandelt werden.";
         }
 
         char target = board.getPiece(move.getToRow(), move.getToColumn());
         if (target != ' ' && Character.isUpperCase(target) == whiteToMove) {
-            return "Your own piece is on the destination square.";
+            return "Auf dem Zielfeld steht eine eigene Figur.";
         }
         if (Character.toLowerCase(target) == 'k') {
-            return "A king cannot be captured.";
+            return "Ein Koenig kann nicht geschlagen werden.";
         }
 
         if (!isValidPieceMove(board, move, piece, target, whiteToMove)) {
-            return "That move is not allowed for this piece.";
+            return "Dieser Zug ist fuer die Figur nicht erlaubt.";
         }
 
         Board simulatedBoard = board.copy();
         simulatedBoard.execute(move);
         if (isKingInCheck(simulatedBoard, whiteToMove)) {
-            return "That move would leave your king in check.";
+            return "Dieser Zug wuerde deinen Koenig im Schach stehen lassen.";
         }
         return null;
     }

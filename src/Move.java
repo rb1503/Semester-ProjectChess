@@ -63,7 +63,7 @@ public class Move {
         return new Move(fromRow, fromColumn, toRow, toColumn, promotionPiece);
     }
 
-    private static boolean isValidSquare(String square) {
+    public static boolean isValidSquare(String square) {
         if (square.length() != 2) {
             return false;
         }

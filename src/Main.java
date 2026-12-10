@@ -1,8 +1,14 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Two-player chess");
-        System.out.println("Enter moves like 'e2 e4'; promote with a piece, e.g. 'e7 e8 q'.");
-        System.out.println("Enter 'draw' to offer a draw, 'resign' to forfeit, or 'quit' to stop.");
+        System.out.println("+-------------------------------------------+");
+        System.out.println("|               SCHACH                      |");
+        System.out.println("|          Konsolenspiel fuer zwei          |");
+        System.out.println("+-------------------------------------------+");
+        System.out.println("Zug eingeben: e2 e4");
+        System.out.println("Oder zuerst das Startfeld eingeben: a2");
+        System.out.println("Umwandlung: e7 e8 q (q, r, b oder n)");
+        System.out.println("Befehle: draw = Remis anbieten, resign = aufgeben, quit = beenden");
+        System.out.println();
         ChessGame game = new ChessGame();
         game.start();
     }
